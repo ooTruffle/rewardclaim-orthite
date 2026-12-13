@@ -24,6 +24,12 @@ public class RewardClaimConfig extends Config {
     )
     public boolean hideLinkMessage = true;
 
+    @Switch(
+            title = "Skip Ad Wait",
+            description = "Let you claim straight away instead of waiting out the website's ad timer (it only shows for players without a rank)."
+    )
+    public boolean skipAdWait = true;
+
     @Slider(
             title = "Auto-Close After Claiming (seconds)",
             description = "Close the picker this long after a reward is claimed. 0 = stay open until you close it.",

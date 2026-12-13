@@ -87,7 +87,8 @@ class RewardClaimScreen @JvmOverloads constructor(
                     error = loaded.error
                     phase = Phase.ERROR
                 } else {
-                    claimableAt = System.currentTimeMillis() + loaded.adWaitMillis
+                    val wait = if (RewardClaimConfig.INSTANCE.skipAdWait) 0L else loaded.adWaitMillis
+                    claimableAt = System.currentTimeMillis() + wait
                     page = loaded
                     phase = Phase.PICKING
                 }

@@ -103,7 +103,8 @@ public final class RewardSite {
         String url = BASE + "claim"
                 + "?option=" + option
                 + "&id=" + enc(page.id)
-                + "&activeAd=" + enc(page.activeAd)
+                // Skipping the ad: send no ad, like the website does once it has been watched or skipped.
+                + "&activeAd=" + enc(RewardClaimConfig.INSTANCE.skipAdWait ? "0" : page.activeAd)
                 + "&_csrf=" + enc(page.securityToken)
                 + "&watchedFallback=false";
         HttpRequest request = HttpRequest.newBuilder(URI.create(url))
