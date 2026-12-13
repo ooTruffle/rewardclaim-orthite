@@ -1,0 +1,28 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${mod_version}",
+    "name": "${mod_name}",
+    "description": "Pick your Hypixel daily reward cards in-game instead of in the browser.",
+    "authors": [
+        "ootruffle"
+    ],
+    "license": "MIT",
+    "icon": "assets/${mod_id}/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "init": [
+            "com.ootruffle.rewardclaim.RewardClaimEntrypoint"
+        ]
+    },
+    "mixins": [
+        "mixins.${mod_id}.json"
+    ],
+    "depends": {
+        "fabricloader": ">=${loader_version}",
+        "minecraft": "1.8.9",
+        "osl-entrypoints": "*",
+        "oneconfig": ">=${oneconfig_version}",
+        "fabric-language-kotlin": "*"
+    }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Loop -->
+  <circle cx="12" cy="6.2" r="2.2" stroke-width="2"/>
+  <!-- Medal -->
+  <circle cx="12" cy="14.2" r="5.6" stroke-width="2"/>
+  <!-- Star -->
+  <path d="M12 11.35 L12.85 13.28 L14.95 13.49 L13.38 14.9 L13.82 16.96 L12 15.9 L10.18 16.96 L10.62 14.9 L9.05 13.49 L11.15 13.28 Z" stroke-width="1.3"/>
+</svg>
