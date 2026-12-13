@@ -7,6 +7,11 @@
     "authors": [
         "ootruffle"
     ],
+    "contact": {
+        "homepage": "https://github.com/ooTruffle/rewardclaim-orthite",
+        "sources": "https://github.com/ooTruffle/rewardclaim-orthite",
+        "issues": "https://github.com/ooTruffle/rewardclaim-orthite/issues"
+    },
     "license": "MIT",
     "icon": "assets/${mod_id}/icon.png",
     "environment": "client",
