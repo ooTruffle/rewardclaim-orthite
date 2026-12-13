@@ -38,6 +38,8 @@ import net.minecraft.init.Items
 import net.minecraft.item.Item
 import net.minecraft.item.ItemStack
 import org.polyfrost.compose.minecraft.mc.McItemIcon
+import org.polyfrost.compose.minecraft.platform.McWindow
+import org.polyfrost.compose.minecraft.screen.sceneDensity
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 import org.polyfrost.oneconfig.api.ui.v1.components.Card
 import org.polyfrost.oneconfig.api.ui.v1.components.CardBorder
@@ -74,6 +76,25 @@ class RewardClaimScreen @JvmOverloads constructor(
     private var claimableAt by mutableLongStateOf(0L)
 
     override val pausesGame: Boolean get() = false
+
+    /**
+     * Sizes the picker with Minecraft's GUI scale instead of the screen's pixels: one dp is half a GUI pixel,
+     * so at GUI scale 2 it is drawn 1:1 and it grows or shrinks with the scale like vanilla screens do.
+     * It is also kept small enough to fit the window.
+     */
+    override val uiScale: Float
+        get() {
+            val viewportW = McWindow.viewportWidth()
+            val viewportH = McWindow.viewportHeight()
+            if (viewportW <= 0 || viewportH <= 0) return 1f
+            val guiScale = McWindow.guiScale().coerceAtLeast(1)
+            val fit = minOf(viewportW / FIT_WIDTH_DP, viewportH / FIT_HEIGHT_DP)
+            val pixelsPerDp = minOf(guiScale * DP_TO_GUI_PIXELS, fit).coerceAtLeast(0.25f)
+            // Compose lays out in window units; turn screen pixels into those and remove its own density.
+            val pixelRatio = McWindow.pixelRatio().takeIf { it > 0f && it.isFinite() } ?: 1f
+            val base = sceneDensity().takeIf { it > 0f && it.isFinite() } ?: 1f
+            return pixelsPerDp / pixelRatio / base
+        }
 
     init {
         val loading = if (demoPage != null) {
@@ -285,6 +306,13 @@ class RewardClaimScreen @JvmOverloads constructor(
     }
 
     private companion object {
+        /** GUI pixels per dp (times the GUI scale gives screen pixels per dp). */
+        const val DP_TO_GUI_PIXELS = 0.5f
+
+        /** The dialog's size plus a margin, in dp; the picker shrinks below the GUI scale if this wouldn't fit. */
+        const val FIT_WIDTH_DP = 640f
+        const val FIT_HEIGHT_DP = 480f
+
         fun onClientThread(action: () -> Unit) {
             Minecraft.getMinecraft().addScheduledTask { action() }
         }
